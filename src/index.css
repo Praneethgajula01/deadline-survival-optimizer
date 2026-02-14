@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+/* ===== DESIGN SYSTEM TOKENS - FUNKY YELLOW THEME ===== */
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-byte: 'Press Start 2P', system-ui, cursive;
+  /* New Pixel Font */
+
+  /* Funky Palette */
+  --color-brand-400: #FFD026;
+  /* Main Brilliant Yellow */
+  --color-brand-500: #EAB308;
+  --color-brand-600: #CA8A04;
+  --color-brand-700: #000000;
+  /* Contrast Black */
+
+  /* Risk / status colors (Pop style) */
+  --color-risk-high: #FF003C;
+  /* Hot Red */
+  --color-risk-medium: #FFD026;
+  /* Yellow */
+  --color-risk-low: #00E054;
+  /* Bright Green */
+
+  --color-risk-high-bg: #FFE5EC;
+  --color-risk-medium-bg: #FFF8CC;
+  --color-risk-low-bg: #E0FFEC;
+
+  /* Surface colors (Neo-Brutalist) */
+  --color-surface-base: #FFD026;
+  /* Main Page Background */
+  --color-surface-card: #FFFFFF;
+  --color-surface-elevated: #F3F4F6;
+  --color-surface-border: #000000;
+
+  /* Text colors */
+  --color-text-primary: #000000;
+  --color-text-secondary: #374151;
+  --color-text-muted: #6B7280;
+}
+
+/* ===== BASE STYLES ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  /* Funky Gradient Background */
+  background: linear-gradient(180deg, #FACC15 0%, #FFD026 50%, #F59E0B 100%);
+  background-attachment: fixed;
+  /* Parallax-like background */
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Helper Class for Pixel Font */
+.font-byte {
+  font-family: var(--font-byte);
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #FFD026;
+  border: 2px solid #000;
+}
+
+/* ===== NEO-BRUTALIST CARD ===== */
+/* Replaces Glassmorphism with Funky Pop Style */
+.glass-card {
+  background: #FFFFFF;
+  border: 3px solid #000000;
+  border-radius: 0.75rem;
+  box-shadow: 6px 6px 0px 0px #000000;
+  transition: all 0.2s ease;
+}
+
+.glass-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0px 0px #000000;
+}
+
+/* ===== BACKGROUND PATTERNS ===== */
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+/* ===== TEXT EFFECTS ===== */
+.text-shadow-neon {
+  text-shadow: 4px 4px 0px #000000;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-in {
+  animation: slide-in 0.4s ease-out forwards;
+}
+
+/* Staggered animations */
+.stagger-1 {
+  animation-delay: 0.1s;
+}
+
+.stagger-2 {
+  animation-delay: 0.2s;
+}
+
+.stagger-3 {
+  animation-delay: 0.3s;
+}
+
+.stagger-4 {
+  animation-delay: 0.4s;
+}
+
+.stagger-5 {
+  animation-delay: 0.5s;
+}
+
+/* ===== FORM CONTROLS (Brutalist) ===== */
+input[type="text"],
+input[type="number"],
+input[type="date"] {
+  background: #FFFFFF;
+  border: 2px solid #000000;
+  border-radius: 0.5rem;
+  color: #000000;
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  box-shadow: 2px 2px 0px 0px #000000;
+  transition: all 0.1s ease;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus {
+  outline: none;
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px 0px #000000;
+}
+
+/* Slider styling */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 12px;
+  border-radius: 99px;
+  background: #000000;
+  outline: none;
+  border: 2px solid black;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffff00;
+  border: 2px solid black;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* ===== PROGRESS BAR ===== */
+.progress-bar-track {
+  background: #fefefe;
+  border: 2px solid #000000;
+  border-radius: 99px;
+  height: 16px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: #000000;
+}
+
+/* ===== CHART BAR ===== */
+.chart-bar {
+  border-radius: 4px 4px 0 0;
+  border: 1px solid black;
+  border-bottom: none;
+}

@@ -1,0 +1,27 @@
+<svg width="800" height="600" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Minimalist Horizon -->
+  <path d="M0 500 C 200 480, 600 520, 800 500 V 600 H 0 V 500 Z" fill="#000" opacity="0.8"/>
+  
+  <!-- Lone Warrior Silhouette -->
+  <!-- Simple iconic shape of a hooded figure with a sword -->
+  <g transform="translate(600, 420) scale(1.5)">
+    <!-- Body/Cloak -->
+    <path d="M30 80 Q 20 10, 40 0 Q 60 10, 50 80 L 70 140 H 10 L 30 80 Z" fill="#050505"/>
+    <!-- Head -->
+    <circle cx="40" cy="15" r="12" fill="#050505"/>
+    <!-- Sword -->
+    <path d="M55 40 L 90 10 L 95 15 L 60 45 Z" fill="#050505"/>
+  </g>
+
+  <!-- Distant Army (Many small spikes/silhouettes) -->
+  <g transform="translate(50, 450) scale(0.8)">
+    <path d="M10 50 L 15 0 L 20 50" fill="#050505" opacity="0.6"/>
+    <path d="M25 50 L 30 10 L 35 50" fill="#050505" opacity="0.7"/>
+    <path d="M40 50 L 45 5 L 50 50" fill="#050505" opacity="0.5"/>
+    <path d="M0 50 H 300 V 100 H 0 Z" fill="#050505"/>
+    <!-- Spears -->
+    <line x1="15" y1="0" x2="15" y2="-40" stroke="#050505" stroke-width="2"/>
+    <line x1="30" y1="10" x2="30" y2="-30" stroke="#050505" stroke-width="2"/>
+    <line x1="45" y1="5" x2="45" y2="-35" stroke="#050505" stroke-width="2"/>
+  </g>
+</svg>
